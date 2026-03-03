@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piano Lessons Gulf Harbour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0d1b2a;
+      --navy2:   #132236;
+      --gold:    #c9a84c;
+      --gold2:   #e2c97e;
+      --ivory:   #f5f0e8;
+      --white:   #ffffff;
+      --muted:   #8a9ab0;
+      --border:  rgba(201,168,76,0.25);
+      --radius:  8px;
+      --max:     1100px;
+      --serif:   'Cormorant Garamond', Georgia, serif;
+      --sans:    'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--navy);
+      color: var(--ivory);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,27,42,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 8px 18px;
+      border-radius: 4px;
+      opacity: 1 !important;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold2) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/bg1.png') center center / cover no-repeat;
+      filter: brightness(0.35) saturate(0.8);
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(13,27,42,0.7) 0%, rgba(13,27,42,0.4) 60%, transparent 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 80px 32px;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--white);
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold2);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(245,240,232,0.85);
+      max-width: 560px;
+      margin-bottom: 40px;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 30px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-1px); }
+    .btn-secondary {
+      border: 1px solid rgba(245,240,232,0.5);
+      color: var(--ivory);
+      padding: 14px 30px;
+      border-radius: var(--radius);
+      font-weight: 400;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-trust {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .hero-trust span { color: var(--gold); margin-right: 6px; }
+
+    /* ── SECTION WRAPPERS ── */
+    section { padding: 90px 32px; }
+    .container { max-width: var(--max); margin: 0 auto; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .section-intro {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.75);
+      max-width: 600px;
+      font-weight: 300;
+      margin-bottom: 52px;
+    }
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    /* ── TAGLINE STRIP ── */
+    .tagline-strip {
+      background: var(--gold);
+      padding: 18px 32px;
+      text-align: center;
+    }
+    .tagline-strip p {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── WHAT YOU GET ── */
+    #what { background: var(--navy2); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .feature-icon {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.7);
+      line-height: 1.7;
+    }
+
+    /* ── WHO IT'S FOR ── */
+    #who { background: var(--navy); }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+    }
+    .audience-card {
+      border-top: 2px solid var(--border);
+      padding-top: 28px;
+      transition: border-color 0.2s;
+    }
+    .audience-card:hover { border-color: var(--gold); }
+    .audience-card h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold2);
+      margin-bottom: 14px;
+    }
+    .audience-card p {
+      font-size: 0.9rem;
+      color: rgba(245,240,232,0.72);
+      line-height: 1.75;
+    }
+
+    /* ── HOW LESSONS WORK ── */
+    #how { background: var(--navy2); }
+    .lesson-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .lesson-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .lesson-step {
+      display: flex;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lesson-step:last-child { border-bottom: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--border);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .lesson-step h4 {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .lesson-step p {
+      font-size: 0.86rem;
+      color: rgba(245,240,232,0.65);
+      line-height: 1.7;
+    }
+    .lesson-aside {
+      background: rgba(201,168,76,0.07);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      position: sticky;
+      top: 88px;
+    }
+    .lesson-aside h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--gold2);
+      margin-bottom: 20px;
+    }
+    .lesson-aside ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lesson-aside li {
+      display: flex;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.75);
+      line-height: 1.6;
+    }
+    .lesson-aside li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .lesson-aside .aside-note {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ── EXAMS ── */
+    #exams { background: var(--navy); }
+    .exams-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .exams-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .exam-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .exam-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 9px;
+    }
+    .exam-item p {
+      font-size: 0.92rem;
+      color: rgba(245,240,232,0.78);
+      line-height: 1.65;
+    }
+    .exams-callout {
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+    }
+    .exams-callout .big-quote {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold2);
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+    .exams-callout p {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.65);
+    }
+
+    /* ── STUDIO ── */
+    #studio { background: var(--navy2); }
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .studio-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+    }
+    .studio-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85) saturate(0.9);
+    }
+    .studio-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3150 50%, #0f2238 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .studio-img-placeholder svg {
+      width: 60px;
+      height: 60px;
+      opacity: 0.3;
+    }
+    .studio-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(13,27,42,0.9);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .studio-text h2 { margin-bottom: 20px; }
+    .studio-text p {
+      font-size: 0.95rem;
+      color: rgba(245,240,232,0.75);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+    .studio-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .studio-chip {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      color: var(--gold2);
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy); }
+    .about-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .about-portrait {
+      width: 200px;
+      height: 260px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #1a3050, #0f2035);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .about-portrait svg { opacity: 0.25; }
+    .about-text p {
+      font-size: 0.95rem;
+      color: rgba(245,240,232,0.75);
+      line-height: 1.85;
+      margin-bottom: 16px;
+      max-width: 620px;
+    }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .about-tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      color: var(--ivory);
+      opacity: 0.8;
+    }
+
+    /* ── FAQs ── */
+    #faq { background: var(--navy2); }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      padding: 28px 30px;
+      transition: background 0.2s;
+    }
+    .faq-item:hover { background: rgba(255,255,255,0.055); }
+    .faq-item h4 {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold2);
+      margin-bottom: 10px;
+    }
+    .faq-item p {
+      font-size: 0.87rem;
+      color: rgba(245,240,232,0.68);
+      line-height: 1.7;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #0d1b2a 0%, #132236 50%, #0a1520 100%);
+      padding: 90px 32px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .cta-banner h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .cta-banner p {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.7);
+      max-width: 480px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .cta-banner .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #07111b;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 32px;
+      text-align: center;
+    }
+    footer .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    footer p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── HAMBURGER ── */
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .nav-toggle span {
+      display: block; width: 22px; height: 1.5px; background: var(--ivory); margin: 5px 0;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+
+      .lesson-layout,
+      .exams-grid,
+      .studio-layout,
+      .about-layout { grid-template-columns: 1fr; gap: 36px; }
+
+      .lesson-aside { position: static; }
+      .about-portrait { width: 100%; height: 200px; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      section { padding: 60px 20px; }
+      .hero-content { padding: 60px 20px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .audience-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Piano Lessons Gulf Harbour</a>
+      <ul class="nav-links">
+        <li><a href="#what">What You Get</a></li>
+        <li><a href="#who">Who It's For</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#studio">The Studio</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#contact" class="nav-cta">Book a Trial</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Gulf Harbour, Auckland</p>
+      <h1>Piano lessons for <em>children and adults</em> in Gulf Harbour</h1>
+      <p class="hero-sub">One-hour lessons with a clear plan, weekly homework, and steady progress you can hear. Beginners are welcomed and supported; exam students get structured preparation for international music exams.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Book a Trial Lesson</a>
+        <a href="#contact" class="btn-secondary">Ask a Question</a>
+      </div>
+      <p class="hero-trust"><span>♦</span>Lessons in English or Russian &nbsp;·&nbsp; Calm home studio with a beautiful sea view</p>
+    </div>
+  </section>
+
+  <!-- TAGLINE STRIP -->
+  <div class="tagline-strip">
+    <p>Confident beginners. Clear progress. Exam-ready musicians.</p>
+  </div>
+
+  <!-- WHAT YOU GET -->
+  <section id="what">
+    <div class="container">
+      <p class="section-label">What You Get</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Everything a lesson should be</h2>
+      <p class="section-intro">Every lesson is planned with purpose. Students leave knowing exactly what they've achieved — and exactly what to do next.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎵</div>
+          <h3>1-hour structured lessons</h3>
+          <p>Consistent structure and clear outcomes in every session — no wasted time, no vague direction.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>Weekly homework</h3>
+          <p>Realistic, specific, and easy to follow. Students know what to practise and how to practise it.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎹</div>
+          <h3>Playing and theory combined</h3>
+          <p>A balance of instrument work and book work to build technique, reading, and theory together.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💡</div>
+          <h3>Varied activities</h3>
+          <p>Switching activities keeps attention and energy up — especially effective for keeping children engaged.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Visible progress</h3>
+          <p>Milestones, pieces, and confidence-building goals so students — and parents — see real improvement.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>Supportive style</h3>
+          <p>High standards without stress. A warm teaching approach that keeps students motivated and proud of their progress.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section id="who">
+    <div class="container">
+      <p class="section-label">Who It's For</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Lessons that fit where you are</h2>
+      <p class="section-intro">Whether you're starting from scratch or working toward an exam, lessons are shaped around your goals and how you learn best.</p>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <h3>Complete Beginners</h3>
+          <p>Never touched a piano? That's fine. Lessons start with the basics and quickly build into real music, so students feel achievement early and often.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Children</h3>
+          <p>Designed to suit how children actually learn: a mix of piano playing and short book-based activities that build reading and theory without losing momentum. Changing focus at the right moments keeps lessons lively and gives every child plenty of chances to succeed.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Exam Students</h3>
+          <p>For students aiming for formal results, lessons can be shaped around international music exams with a clear roadmap, technique work, theory knowledge, and exam-style practice.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Returning Adults</h3>
+          <p>Lessons can be relaxed and practical — focusing on the music you want to play while building reading and technique in a straightforward way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW LESSONS WORK -->
+  <section id="how">
+    <div class="container">
+      <p class="section-label">How It Works</p>
+      <div class="divider"></div>
+      <h2 class="section-title">A plan behind every lesson</h2>
+      <p class="section-intro">Each one-hour lesson is planned to keep momentum and avoids long stretches of repetition.</p>
+      <div class="lesson-layout">
+        <div class="lesson-steps">
+          <div class="lesson-step">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Warm-up &amp; Technique</h4>
+              <p>Posture, hand shape, coordination, and scales as appropriate for the student's level.</p>
+            </div>
+          </div>
+          <div class="lesson-step">
+            <div class="step-num">2</div>
+            <div>
+              <h4>Piece Work</h4>
+              <p>Musicality, accuracy, rhythm, and confident playing — bringing repertoire to life.</p>
+            </div>
+          </div>
+          <div class="lesson-step">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Theory &amp; Book Work</h4>
+              <p>Reading, intervals, rhythm, notation, and key signatures — all level-appropriate.</p>
+            </div>
+          </div>
+          <div class="lesson-step">
+            <div class="step-num">4</div>
+            <div>
+              <h4>Performance Skills</h4>
+              <p>Playing through pieces, fixing mistakes calmly, and building confidence for performing.</p>
+            </div>
+          </div>
+          <div class="lesson-step">
+            <div class="step-num">5</div>
+            <div>
+              <h4>Homework Plan</h4>
+              <p>Clear tasks, priorities, and what to listen for — so practice at home is as effective as the lesson.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lesson-aside">
+          <h3>Homework that actually works</h3>
+          <ul>
+            <li>Students know exactly what to practise</li>
+            <li>Week-to-week improvement is visible</li>
+            <li>Builds discipline without feeling overwhelming</li>
+            <li>Pieces learned and reading fluency tracked</li>
+            <li>Rhythm confidence and technique goals measured</li>
+            <li>Exam readiness assessed where relevant</li>
+          </ul>
+          <p class="aside-note">Students leave every lesson knowing exactly what to practise and how to practise it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMS -->
+  <section id="exams">
+    <div class="container">
+      <p class="section-label">International Exams</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Structured exam preparation</h2>
+      <p class="section-intro">Exam prep is available for students who want formal certification and a structured goal to work towards.</p>
+      <div class="exams-grid">
+        <div class="exams-list">
+          <div class="exam-item">
+            <div class="exam-bullet"></div>
+            <p>Repertoire planning and pacing — the right pieces, learned at the right pace</p>
+          </div>
+          <div class="exam-item">
+            <div class="exam-bullet"></div>
+            <p>Technique requirements including scales and arpeggios as needed</p>
+          </div>
+          <div class="exam-item">
+            <div class="exam-bullet"></div>
+            <p>Sight reading and aural skills developed alongside playing</p>
+          </div>
+          <div class="exam-item">
+            <div class="exam-bullet"></div>
+            <p>Theory support woven into lessons throughout the exam journey</p>
+          </div>
+          <div class="exam-item">
+            <div class="exam-bullet"></div>
+            <p>Mock-exam practice to build confidence and reduce nerves on the day</p>
+          </div>
+          <div class="exam-item">
+            <div class="exam-bullet"></div>
+            <p>Guidance on the right exam path based on age, experience, and goals</p>
+          </div>
+        </div>
+        <div class="exams-callout">
+          <p class="big-quote">"A clear roadmap from first lesson to exam day."</p>
+          <p>Not sure which exam path fits? Guidance is available based on your child's age, current level, and longer-term goals. There's no pressure — formal exams are one option, not a requirement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO -->
+  <section id="studio">
+    <div class="container">
+      <p class="section-label">The Studio</p>
+      <div class="divider"></div>
+      <div class="studio-layout">
+        <div class="studio-img">
+          <img src="images/bg1.png" alt="Gulf Harbour piano studio with sea view" />
+          <div class="studio-badge">Gulf Harbour, Auckland</div>
+        </div>
+        <div class="studio-text">
+          <h2 class="section-title">A calm place to learn</h2>
+          <p>Lessons take place in a calm home studio in Gulf Harbour. The space is tidy, neat, and welcoming — students are invited into a home where they're made to feel comfortable and at ease.</p>
+          <p>An amazing sea view helps the studio feel relaxed and focused — a genuinely lovely environment to learn music in.</p>
+          <p>A friendly little dog is often a favourite, especially with children. The dog is gentle enough that even kids who are usually unsure around dogs tend to warm up — and the dog doesn't have to be present during lessons if preferred.</p>
+          <p>Parents and siblings are always welcome to wait during lessons.</p>
+          <div class="studio-highlights">
+            <span class="studio-chip">Sea view</span>
+            <span class="studio-chip">Calm &amp; tidy</span>
+            <span class="studio-chip">Welcoming home</span>
+            <span class="studio-chip">Parents welcome</span>
+            <span class="studio-chip">English or Russian</span>
+            <span class="studio-chip">Friendly dog (optional)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">About the Teacher</p>
+      <div class="divider"></div>
+      <div class="about-layout">
+        <div class="about-portrait">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" width="60" height="60">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          <span style="color:var(--muted);font-size:0.8rem;letter-spacing:0.05em;">Piano Teacher</span>
+        </div>
+        <div class="about-text">
+          <h2 class="section-title">Experienced, warm, and effective</h2>
+          <p>An experienced piano teacher originally from Russia, now teaching in Gulf Harbour — in English or Russian.</p>
+          <p>Known for a warm, supportive teaching style and a strong ability to work with children — keeping lessons engaging and lively while building real musical skill and knowledge.</p>
+          <p>The focus is always on the student: making lessons feel achievable, enjoyable, and worth coming back to — while ensuring steady, genuine progress every week.</p>
+          <div class="about-tags">
+            <span class="about-tag">Originally from Russia</span>
+            <span class="about-tag">English &amp; Russian lessons</span>
+            <span class="about-tag">Specialist in children</span>
+            <span class="about-tag">Exam preparation</span>
+            <span class="about-tag">Warm &amp; supportive</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faq">
+    <div class="container">
+      <p class="section-label">FAQs</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Common questions</h2>
+      <p class="section-intro" style="margin-bottom: 36px;">Everything you need to know before getting started.</p>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>How long are lessons?</h4>
+          <p>Lessons are one hour. This gives enough time for a proper warm-up, piece work, theory, and a clear homework plan without rushing.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do you teach complete beginners?</h4>
+          <p>Yes. Beginners are very welcome — especially children with no prior experience. Lessons start from the very beginning and progress at a comfortable pace.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do you set homework?</h4>
+          <p>Yes. Students receive clear weekly homework so progress continues between lessons. It's designed to be realistic and specific — not overwhelming.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can you prepare students for exams?</h4>
+          <p>Yes. Preparation for international music exams is available, including supporting theory, technique, and exam-style practice.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What language are lessons in?</h4>
+          <p>Lessons are available in English or Russian — whichever works best for the student.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can parents wait during lessons?</h4>
+          <p>Yes. Parents and siblings are always welcome to wait. You're invited into a home, not a waiting room.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Is there a dog?</h4>
+          <p>There is a friendly little dog — a favourite with many children. The dog can be kept away during lessons if preferred. Just ask.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Where are lessons held?</h4>
+          <p>In a calm, tidy home studio in Gulf Harbour with a lovely sea view. A welcoming, relaxed environment for learning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner" id="contact">
+    <h2>Ready to get started?</h2>
+    <p>Book a trial lesson or send a message. No commitment required — just come and see if it's the right fit.</p>
+    <div class="cta-btns">
+      <a href="mailto:?subject=Trial%20Piano%20Lesson%20Enquiry" class="btn-primary">Book a Trial Lesson</a>
+      <a href="mailto:?subject=Piano%20Lesson%20Enquiry" class="btn-secondary">Ask a Question</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Piano Lessons Gulf Harbour</div>
+    <p>Gulf Harbour, Auckland &nbsp;·&nbsp; Lessons in English or Russian &nbsp;·&nbsp; &copy; 2026</p>
+  </footer>
+
+</body>
+</html>
